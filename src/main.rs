@@ -1,3 +1,6 @@
+mod beatgrid;
+mod deck_history;
+mod looper_pack;
 mod mapping;
 mod midi;
 mod performer;
@@ -59,10 +62,36 @@ fn main() -> Result<()> {
     let mut shift = [false; 2];
     let mut bpm_steps: [Option<(usize, u8, u32)>; 2] = [None; 2];
     let mut loop_touched = [false; 2];
+    // Touching Browse shows the library, like Traktor. A browser opened only by touch
+    // closes a few seconds after the knob is let go, unless it was turned or pressed.
+    let mut browse_touch_opened = [false; 2];
+    let mut browse_touch_released: [Option<std::time::Instant>; 2] = [None; 2];
     let mut loop_adjusted_at = [None; 2];
     let mut touch_strips: [TouchStrip; 2] = std::array::from_fn(|_| TouchStrip::default());
     let trace_needle_drop = std::env::var_os("S8_TRACE_NEEDLE_DROP").is_some();
     let mut pad_mode = [0; 4];
+    // Looper pad page per side: 0 shows the side's first track pair, 1 the second.
+    let mut looper_page = [0u8; 2];
+    // Last Freeze LED state drawn for the Looper page indicator, per side.
+    let mut looper_freeze_led: [Option<bool>; 2] = [None; 2];
+    let looper_blink_epoch = std::time::Instant::now();
+    // Set when a Looper loop starts or stops, so the Looper pads redraw.
+    let mut looper_leds_dirty = false;
+    // Looper fader soft takeover, per track: physical position, whether it has caught the
+    // volume, and the last value sent to djay (to tell echoes from changes made in djay).
+    let mut looper_fader_position: [Option<f32>; 8] = [None; 8];
+    let mut looper_caught = [false; 8];
+    let mut looper_sent: [Option<u8>; 8] = [None; 8];
+    let mut looper_sent_at: [Option<std::time::Instant>; 8] = [None; 8];
+    // Looper pack picker: closes on its own after a few idle seconds.
+    let mut looper_picker_until: [Option<std::time::Instant>; 2] = [None; 2];
+    // After a pack change djay resets the Looper volumes; when this is due, the faders' positions
+    // are sent again so the faders keep control instead of being released.
+    let mut looper_resync_at: Option<std::time::Instant> = None;
+    let looper_packs = looper_pack::watch();
+    // Decks C/D: beat grids from djay's analysis files, requested when their track changes.
+    let (grid_requests, grid_replies) = beatgrid::spawn();
+    let mut grid_requested: [Option<String>; 4] = std::array::from_fn(|_| None);
     let mut held_deck_buttons = std::collections::HashMap::<&str, Vec<u8>>::new();
     let mut shifted_hot_cues = std::collections::HashMap::<
         &str, (u8, usize, Option<std::time::Instant>),
@@ -71,6 +100,14 @@ fn main() -> Result<()> {
     let mut browse_press_cc = [None; 2];
     let mut deck_playing = [false; 4];
     let mut deck_has_track_telemetry = [false; 4];
+    // PERFORMER feed: highlighted library row, and decks whose title came from the feed.
+    let mut performer_highlighted_row: Option<(String, Option<String>)> = None;
+    let mut performer_loaded_title = [false; 4];
+    let mut performer_title_pending = [false; 4];
+    // Decks C/D whose title is still a guess: looked up in djay's play history until found.
+    let mut history_needed = [false; 4];
+    let mut history_checked_at: [Option<std::time::Instant>; 4] = [None; 4];
+    let (history_tx, history_rx) = std::sync::mpsc::channel::<(usize, f64, deck_history::HistoryTrack)>();
     let mut pending_track_load = std::array::from_fn::<_, 4, _>(|_| None);
     let mut hotcue_feedback = [0_u8; 4];
     let mut scheduled_hot_cues = [[None; 8]; 4];
@@ -174,7 +211,7 @@ fn main() -> Result<()> {
                     }
                 }
                 for (index, &active) in ui.active_decks.iter().enumerate() {
-                    update_pad_mode_leds(&encdr, device, index, pad_mode[active]);
+                    update_pad_mode_leds(&encdr, device, index, pad_mode[active], looper_page[index], &ui.looper_playing);
                     let group = if index == 0 {
                         "left_deck"
                     } else {
@@ -269,6 +306,45 @@ fn main() -> Result<()> {
                                 let _ = tx.send(message);
                             }
                         }
+                    } else if let Some((side, fader)) = looper_fader(name)
+                        .filter(|&(side, _)| pad_mode[ui.active_decks[side]] == LOOPER_PAD_MODE)
+                    {
+                        // In Looper mode the deck faders set the volume of that side's four tracks.
+                        // Soft takeover: a fader only takes over once it reaches the track's
+                        // current volume; until then the screen shows it as a ghost marker.
+                        let track = 4 * side + fader;
+                        let position = value.clamp(0.0, 1.0);
+                        let previous = looper_fader_position[track].replace(position);
+                        if !looper_caught[track] {
+                            looper_caught[track] = match ui.looper_volumes[track] {
+                                None => true,
+                                Some(volume) => {
+                                    (position - volume).abs() <= LOOPER_CATCH_RANGE
+                                        || previous.is_some_and(|previous| {
+                                            (previous - volume) * (position - volume) <= 0.0
+                                        })
+                                }
+                            };
+                            tracing::debug!(
+                                target: "s8_looper", track = track + 1, position, ?previous,
+                                volume = ?ui.looper_volumes[track], caught = looper_caught[track],
+                                "Looper fader catch check"
+                            );
+                        }
+                        if looper_caught[track] {
+                            ui.looper_ghosts[track] = None;
+                            ui.looper_volumes[track] = Some(position);
+                            let value = (position * 127.0).round() as u8;
+                            looper_sent[track] = Some(value);
+                            looper_sent_at[track] = Some(std::time::Instant::now());
+                            let _ = tx.send(vec![
+                                0xB0 | LOOPER_MIDI_CHANNEL,
+                                LOOPER_VOLUME_CC + track as u8,
+                                value,
+                            ]);
+                        } else {
+                            ui.looper_ghosts[track] = Some(position);
+                        }
                     } else if let Some(mut message) = mapping::slider_message(&name, value) {
                         if name.starts_with("left_") || name.starts_with("right_") {
                             message[0] = 0xb0 | ui.active_decks[usize::from(message[0] & 1)] as u8;
@@ -290,6 +366,21 @@ fn main() -> Result<()> {
                 }
                 Event::Touch { name, touched, .. } => match name {
                     "left_loop_touch" => loop_touched[0] = touched,
+                    "left_browse_touch" | "right_browse_touch" => {
+                        let side = usize::from(name == "right_browse_touch");
+                        if touched {
+                            browse_touch_released[side] = None;
+                            if !ui.browser_screens[side]
+                                && pad_mode[ui.active_decks[side]] != LOOPER_PAD_MODE
+                                && ui.deck_adjustment[side].is_none()
+                            {
+                                ui.browser_screens[side] = true;
+                                browse_touch_opened[side] = true;
+                            }
+                        } else if browse_touch_opened[side] {
+                            browse_touch_released[side] = Some(std::time::Instant::now());
+                        }
+                    }
                     "right_loop_touch" => loop_touched[1] = touched,
                     "left_screen_encoder_touch_1" | "right_screen_encoder_touch_1" => {
                         let side = usize::from(name == "right_screen_encoder_touch_1");
@@ -302,6 +393,16 @@ fn main() -> Result<()> {
                     _ => {}
                 },
                 Event::Button { name, pressed, .. } => {
+                    // FX Select has no state in djay: dim at rest, full while held.
+                    if let Some(side) = match name {
+                        "left_fx_select" => Some(0),
+                        "right_fx_select" => Some(1),
+                        _ => None,
+                    } && has_control
+                    {
+                        let value = if pressed { LedValue::Bright } else { LedValue::Dim };
+                        encdr.set_led_in_group(device, deck_led_group(side), "fx_select", value);
+                    }
                     if let Some(side) = match name {
                         "left_deck" => Some(0),
                         "right_deck" => Some(1),
@@ -323,11 +424,11 @@ fn main() -> Result<()> {
                             if has_control {
                                 let group = deck_led_group(side);
                                 update_deck_layer_led(&encdr, device, side, active);
-                                for name in ["play", "cue", "sync_green", "flux", "fx_2", "fx_3", "fx_4"] {
+                                for name in ["play", "cue", "sync_green", "flux", "fx_select", "fx_2", "fx_3", "fx_4"] {
                                     let default = if name.starts_with("fx_") { LedValue::Dim } else { LedValue::Off };
                                     encdr.set_led_in_group(device, group, name, deck_leds[active].get(name).copied().unwrap_or(default));
                                 }
-                                update_pad_mode_leds(&encdr, device, side, pad_mode[active]);
+                                update_pad_mode_leds(&encdr, device, side, pad_mode[active], looper_page[side], &ui.looper_playing);
                             }
                         }
                         continue;
@@ -581,7 +682,21 @@ fn main() -> Result<()> {
                                 }
                                 continue;
                             }
+                            121 if ui.looper_pack_picker[deck].is_some() => {
+                                if pressed
+                                    && let Some(pack) = ui.looper_pack_picker[deck]
+                                        .take()
+                                        .and_then(|selected| ui.looper_pack_list.get(selected))
+                                {
+                                    eprintln!("Loading djay Looper pack: {}", pack.name);
+                                    looper_pack::set_active_pack(&pack.id);
+                                }
+                                looper_picker_until[deck] = None;
+                                browse_press_cc[deck] = None;
+                                continue;
+                            }
                             121 => {
+                                browse_touch_opened[deck] = false;
                                 if pressed {
                                     tracing::debug!(
                                         target: "s8_browse",
@@ -669,7 +784,27 @@ fn main() -> Result<()> {
                             }
                             cc @ 78..=81 if pressed => {
                                 let active = ui.active_decks[deck];
-                                pad_mode[active] = cc - 78;
+                                // Freeze opens the Looper; Shift + Freeze opens djay's Slicer.
+                                let looper = cc == 80 && !shift[deck];
+                                if looper {
+                                    if pad_mode[active] == LOOPER_PAD_MODE {
+                                        looper_page[deck] = (looper_page[deck] + 1) % LOOPER_PAGES;
+                                    } else {
+                                        // The faders were controlling stems: release this side's
+                                        // Looper faders until each catches its track volume.
+                                        for track in 4 * deck..4 * deck + 4 {
+                                            looper_caught[track] = false;
+                                            looper_fader_position[track] = None;
+                                            ui.looper_ghosts[track] = None;
+                                        }
+                                    }
+                                    pad_mode[active] = LOOPER_PAD_MODE;
+                                    // Entering the Looper shows its screen, so the Browse knob
+                                    // picks packs instead of scrolling a browser left open.
+                                    ui.browser_screens[deck] = false;
+                                } else {
+                                    pad_mode[active] = cc - 78;
+                                }
                                 displayed_cue_pads[deck] = None;
                                 if has_control {
                                     update_pad_mode_leds(
@@ -677,7 +812,16 @@ fn main() -> Result<()> {
                                         device,
                                         deck,
                                         pad_mode[active],
+                                        looper_page[deck],
+                                        &ui.looper_playing,
                                     );
+                                }
+                                looper_freeze_led[deck] = None;
+                                if looper {
+                                    let row = 1 + 2 * looper_page[deck];
+                                    let tracks = 1 + 4 * deck;
+                                    eprintln!("S8 Looper pads: tracks {tracks}-{} rows {row}-{}", tracks + 3, row + 1);
+                                    continue;
                                 }
                                 eprintln!("S8 pad mode selected: {name}");
                             }
@@ -686,6 +830,18 @@ fn main() -> Result<()> {
                                     continue;
                                 }
                                 let active = ui.active_decks[deck];
+                                if pad_mode[active] == LOOPER_PAD_MODE {
+                                    let (track, sample) = looper_slot(deck, cc - 8, looper_page[deck]);
+                                    let looper_cc = (track - 1) * LOOPER_SAMPLES + (sample - 1);
+                                    // Show the tap at once; djay's feedback corrects it when it arrives.
+                                    // djay plays one loop per track: tapping a playing loop stops it.
+                                    let bit = 1u8 << (sample - 1);
+                                    let playing = &mut ui.looper_playing[usize::from(track - 1)];
+                                    *playing = if *playing & bit != 0 { 0 } else { bit };
+                                    looper_leds_dirty = true;
+                                    let _ = tx.send(vec![0xB0 | LOOPER_MIDI_CHANNEL, looper_cc, 127]);
+                                    continue;
+                                }
                                 if shift[deck] && pad_mode[active] == 0 {
                                     let schedule_cc = 48 + 8 * active as u8 + (cc - 8);
                                     shifted_hot_cues.entry(name).or_insert((
@@ -743,6 +899,42 @@ fn main() -> Result<()> {
                         };
                         if let Some(side) = side {
                             let index = usize::from(side);
+                            tracing::debug!(
+                                target: "s8_browse", side, delta,
+                                looper = pad_mode[ui.active_decks[index]] == LOOPER_PAD_MODE,
+                                browser = ui.browser_screens[index],
+                                picker = ?ui.looper_pack_picker[index],
+                                adjustment = ?ui.deck_adjustment[index].is_some(),
+                                "Browse turn"
+                            );
+                        }
+                        if let Some(side) = side
+                            && pad_mode[ui.active_decks[usize::from(side)]] == LOOPER_PAD_MODE
+                            && !ui.browser_screens[usize::from(side)]
+                        {
+                            // In Looper mode, Browse picks the Looper pack. Pressing Browse
+                            // opens the track browser, which then gets the knob as usual.
+                            let index = usize::from(side);
+                            if ui.looper_pack_picker[index].is_none() {
+                                ui.looper_pack_list = looper_pack::available_packs();
+                                tracing::debug!(target: "s8_browse", packs = ui.looper_pack_list.len(), "Looper pack picker opened");
+                                let current = ui.looper_pack.as_ref().map(|pack| pack.id.clone());
+                                ui.looper_pack_picker[index] = Some(
+                                    ui.looper_pack_list
+                                        .iter()
+                                        .position(|pack| Some(&pack.id) == current.as_ref())
+                                        .unwrap_or(0),
+                                );
+                            } else if let Some(selected) = ui.looper_pack_picker[index] {
+                                let last = ui.looper_pack_list.len().saturating_sub(1) as i64;
+                                let next = (selected as i64 + i64::from(delta.signum())).clamp(0, last);
+                                ui.looper_pack_picker[index] = Some(next as usize);
+                            }
+                            looper_picker_until[index] = Some(std::time::Instant::now() + LOOPER_PICKER_TIMEOUT);
+                            continue;
+                        }
+                        if let Some(side) = side {
+                            let index = usize::from(side);
                             let (cc, steps) = match ui.deck_adjustment[index] {
                                 Some(skia_screen::DeckAdjustment::Bpm) => {
                                     let deck = ui.active_decks[index];
@@ -762,6 +954,7 @@ fn main() -> Result<()> {
                                 None => {
                                     ui.browser_screens[index] = true;
                                     pending_folder_entry = None;
+                                    browse_touch_opened[index] = false;
                                     let steps = ui.advance_playlist_highlight(delta);
                                     tracing::debug!(
                                         target: "s8_browse", side, delta, steps,
@@ -893,8 +1086,96 @@ fn main() -> Result<()> {
             }
         }
 
+        for deck in 2..4 {
+            let title = ui.decks[deck].title.clone();
+            if title != grid_requested[deck] {
+                grid_requested[deck] = title.clone();
+                ui.performer_grids[deck] = None;
+                if let Some(title) = title.filter(|title| !title.is_empty()) {
+                    let artist = ui.decks[deck].artist.clone();
+                    let _ = grid_requests.send(beatgrid::Request { deck, title, artist });
+                }
+            }
+        }
+        while let Ok((deck, grid)) = grid_replies.try_recv() {
+            if grid_requested[deck].as_deref() == Some(grid.title.as_str()) {
+                ui.performer_grids[deck] = Some(grid);
+            }
+        }
+        // Decks C/D: name the track from djay's play history (written when it starts playing).
+        while let Ok((deck, duration, track)) = history_rx.try_recv() {
+            if history_needed[deck] && ui.decks[deck].duration.is_some_and(|d| (d - duration).abs() < 0.5) {
+                eprintln!("Deck {} track from djay history: {} – {}", ["A", "B", "C", "D"][deck], track.title, track.artist.as_deref().unwrap_or(""));
+                ui.decks[deck].title = Some(track.title);
+                ui.decks[deck].artist = track.artist;
+                history_needed[deck] = false;
+            }
+        }
+        for deck in 2..4 {
+            let due = history_checked_at[deck].is_none_or(|at| at.elapsed() >= Duration::from_secs(3));
+            if history_needed[deck] && due && let Some(duration) = ui.decks[deck].duration {
+                history_checked_at[deck] = Some(std::time::Instant::now());
+                let tx = history_tx.clone();
+                std::thread::spawn(move || {
+                    if let Some(track) = deck_history::lookup(deck, duration) {
+                        let _ = tx.send((deck, duration, track));
+                    }
+                });
+            }
+        }
+        while let Ok(pack) = looper_packs.try_recv() {
+            let changed = ui.looper_pack.is_some();
+            ui.looper_pack = Some(std::sync::Arc::new(pack));
+            ui.looper_playing = [0; 8];
+            looper_leds_dirty = true;
+            if changed {
+                looper_resync_at = Some(std::time::Instant::now() + LOOPER_RESYNC_DELAY);
+            }
+        }
+        if looper_resync_at.is_some_and(|at| std::time::Instant::now() >= at) {
+            looper_resync_at = None;
+            for track in 0..8 {
+                let Some(position) = looper_fader_position[track] else { continue };
+                looper_caught[track] = true;
+                ui.looper_ghosts[track] = None;
+                ui.looper_volumes[track] = Some(position);
+                let value = (position * 127.0).round() as u8;
+                looper_sent[track] = Some(value);
+                looper_sent_at[track] = Some(std::time::Instant::now());
+                let _ = tx.send(vec![0xB0 | LOOPER_MIDI_CHANNEL, LOOPER_VOLUME_CC + track as u8, value]);
+            }
+            tracing::debug!(target: "s8_looper", "Looper faders re-sent after pack change");
+        }
         while let Ok(feedback) = state_rx.try_recv() {
             match feedback {
+                midi::Feedback::LooperSample { track, sample, playing } => {
+                    if let Some(state) = ui.looper_playing.get_mut(track) {
+                        let bit = 1u8 << sample;
+                        if playing { *state |= bit } else { *state &= !bit }
+                        looper_leds_dirty = true;
+                    }
+                }
+                midi::Feedback::LooperVolume { track, value } => {
+                    if let Some(volume) = ui.looper_volumes.get_mut(track) {
+                        *volume = Some(value);
+                        // A change made in djay (not an echo of the fader) releases the fader
+                        // until it catches the new volume again.
+                        // While the fader is moving, djay's echoes of earlier values arrive late,
+                        // so only a change well after the last fader move releases it.
+                        let raw = (value * 127.0).round() as u8;
+                        let fader_moving = looper_sent_at[track]
+                            .is_some_and(|sent| sent.elapsed() < LOOPER_ECHO_WINDOW);
+                        tracing::debug!(
+                            target: "s8_looper", track = track + 1, raw, sent = ?looper_sent[track],
+                            fader_moving, "djay Looper volume feedback"
+                        );
+                        if !fader_moving && looper_sent[track].is_none_or(|sent| sent.abs_diff(raw) > 1) {
+                            tracing::debug!(target: "s8_looper", track = track + 1, raw, "Looper fader released by djay change");
+                            looper_caught[track] = false;
+                            ui.looper_ghosts[track] = looper_fader_position[track];
+                        }
+                    }
+                }
                 midi::Feedback::MixerFilter { channel, enabled } => {
                     // The S8 feature report selects active or idle, with the
                     // firmware supplying the dim idle brightness.
@@ -957,6 +1238,11 @@ fn main() -> Result<()> {
                 }
                 midi::Feedback::TrackLoaded { deck } => {
                     scheduled_hot_cues[deck] = [None; 8];
+                    if deck >= 2 && pending_track_load[deck].is_none() {
+                        // Loaded from djay itself: take the title from the PERFORMER feed.
+                        performer_loaded_title[deck] = true;
+                        performer_title_pending[deck] = true;
+                    }
                     if deck >= 2 {
                         ui.performer_decks[deck].clear_overview();
                     }
@@ -964,6 +1250,8 @@ fn main() -> Result<()> {
                         if !deck_has_track_telemetry[deck] {
                             deck_playing[deck] = false;
                             ui.deck_covers[deck] = cover;
+                            performer_loaded_title[deck] = false;
+                            history_needed[deck] = false;
                             ui.decks[deck] = telemetry::DeckUpdate {
                                 deck: deck as u32,
                                 title: Some(track.title),
@@ -987,6 +1275,46 @@ fn main() -> Result<()> {
                     }
                 }
                 midi::Feedback::Performer { deck, update } => {
+                    // Decks C/D loaded from djay itself have no title from the S8 browser:
+                    // fill the deck's details from the PERFORMER feed instead.
+                    match &update {
+                        performer::Update::BrowseRow { row: 3, title, artist } => {
+                            performer_highlighted_row = Some((title.clone(), artist.clone()));
+                        }
+                        performer::Update::DeckInfo { title, bpm, key, duration_ms } if deck >= 2 && !deck_has_track_telemetry[deck] => {
+                            let info = &mut ui.decks[deck];
+                            let duration = duration_ms.map(|ms| f64::from(ms) / 1000.0);
+                            // A new length means a new track. Its title is taken once, here, so
+                            // browsing afterwards does not rename the loaded track.
+                            if duration.is_some() && duration.zip(info.duration).is_none_or(|(new, old)| (new - old).abs() > 0.5) {
+                                performer_title_pending[deck] = true;
+                            }
+                            if duration.is_some() {
+                                info.duration = duration;
+                            }
+                            if performer_title_pending[deck] && (performer_loaded_title[deck] || info.title.is_none() || title.is_some()) {
+                                performer_title_pending[deck] = false;
+                                let (row_title, row_artist) = performer_highlighted_row
+                                    .clone()
+                                    .map_or((None, None), |(t, a)| (Some(t), a));
+                                info.artist = if title.is_some() { None } else { row_artist };
+                                info.title = title
+                                    .clone()
+                                    .or(row_title)
+                                    .or_else(|| Some(format!("Deck {}", ["A", "B", "C", "D"][deck])));
+                                performer_loaded_title[deck] = true;
+                                history_needed[deck] = true;
+                                history_checked_at[deck] = None;
+                            }
+                            if bpm.is_some() {
+                                info.bpm = *bpm;
+                            }
+                            if key.is_some() {
+                                info.key = key.clone();
+                            }
+                        }
+                        _ => {}
+                    }
                     match &update {
                         performer::Update::Playhead { position_ms } => {
                             if ui.performer_decks[deck].playhead_ms.is_some_and(|previous| {
@@ -1159,6 +1487,26 @@ fn main() -> Result<()> {
             }
         }
 
+        for side in 0..2 {
+            if browse_touch_opened[side]
+                && browse_touch_released[side].is_some_and(|at| at.elapsed() >= Duration::from_secs(3))
+            {
+                ui.browser_screens[side] = false;
+                browse_touch_opened[side] = false;
+                browse_touch_released[side] = None;
+            }
+            if !ui.browser_screens[side] {
+                browse_touch_opened[side] = false;
+            }
+        }
+        ui.resync_browse();
+
+        if let Some(action) = ui.library_wait_action() {
+            tracing::debug!(target: "s8_browse", ?action, "djay is slow to show the opened list");
+            let _ = tx.send(telemetry::library_viewport(0));
+            last_library_viewport = None;
+        }
+
         if ui.browser_screens.contains(&true) && !ui.has_track_list()
             && let Some(steps) = ui.next_folder_scroll()
         {
@@ -1235,6 +1583,25 @@ fn main() -> Result<()> {
                     }
                 } else {
                     displayed_cue_pads[index] = None;
+                }
+                if pad_mode[active] == LOOPER_PAD_MODE && looper_leds_dirty {
+                    update_pad_mode_leds(&encdr, device, index, LOOPER_PAD_MODE, looper_page[index], &ui.looper_playing);
+                    looper_freeze_led[index] = None;
+                }
+                if pad_mode[active] == LOOPER_PAD_MODE {
+                    // Page 1: Freeze stays lit. Page N > 1: Freeze flashes N times, then pauses.
+                    let lit = looper_page[index] == 0
+                        || looper_freeze_flash(
+                            looper_page[index] + 1,
+                            looper_blink_epoch.elapsed().as_millis(),
+                        );
+                    if looper_freeze_led[index] != Some(lit) {
+                        looper_freeze_led[index] = Some(lit);
+                        let value = if lit { LedValue::Bright } else { LedValue::Off };
+                        encdr.set_led_in_group(device, group, "freeze_blue", value);
+                    }
+                } else {
+                    looper_freeze_led[index] = None;
                 }
                 let browsing = ui.browser_screens[index];
                 if !browsing {
@@ -1391,10 +1758,19 @@ fn main() -> Result<()> {
             mixer_dirty = false;
         }
 
+        looper_leds_dirty = false;
         // Avoid queuing stale selection highlights behind the frame being sent.
         let backlog_limit = usize::from(!ui.browser_screens.contains(&true));
         if encdr.screen_backlog(device) <= backlog_limit {
             for index in 0..2 {
+                ui.looper_screens[index] = (pad_mode[ui.active_decks[index]] == LOOPER_PAD_MODE)
+                    .then_some(looper_page[index]);
+                if ui.looper_screens[index].is_none()
+                    || looper_picker_until[index].is_some_and(|until| std::time::Instant::now() >= until)
+                {
+                    ui.looper_pack_picker[index] = None;
+                    looper_picker_until[index] = None;
+                }
                 ui.loop_overlays[index] = !shift[index]
                     && (loop_touched[index]
                         || loop_adjusted_at[index]
@@ -1688,11 +2064,72 @@ fn update_deck_layer_led(encdr: &Encdr, device: encdr::core::event::DeviceId, si
     }
 }
 
+/// Pad mode index for djay's Looper; 0–3 are Hotcue, Loop, Slicer and Remix.
+const LOOPER_PAD_MODE: u8 = 4;
+/// Zero-based MIDI channel (channel 5) for the Looper CCs; the decks use channels 1–4.
+const LOOPER_MIDI_CHANNEL: u8 = 4;
+/// djay's Looper has six samples per track, shown two per page.
+const LOOPER_SAMPLES: u8 = 6;
+const LOOPER_PAGES: u8 = LOOPER_SAMPLES / 2;
+/// First Looper volume CC on the Looper channel; tracks 1–8 use CCs 48–55.
+const LOOPER_VOLUME_CC: u8 = 48;
+/// A Looper fader catches the volume within this distance (0–1).
+const LOOPER_CATCH_RANGE: f32 = 0.03;
+/// djay volume feedback this soon after a fader move is treated as an echo of it.
+const LOOPER_ECHO_WINDOW: Duration = Duration::from_millis(600);
+/// The Looper pack picker closes after this long without a turn.
+const LOOPER_PICKER_TIMEOUT: Duration = Duration::from_secs(6);
+/// Wait after a pack change before re-sending the Looper fader positions to djay.
+const LOOPER_RESYNC_DELAY: Duration = Duration::from_millis(800);
+
+/// Side (0 left, 1 right) and fader index (0–3) of a deck fader.
+fn looper_fader(name: &str) -> Option<(usize, usize)> {
+    let (side, rest) = if let Some(rest) = name.strip_prefix("left_fader_") {
+        (0, rest)
+    } else {
+        (1, name.strip_prefix("right_fader_")?)
+    };
+    let fader = rest.parse::<usize>().ok().filter(|n| (1..=4).contains(n))?;
+    Some((side, fader - 1))
+}
+
+/// Maps a pad (0–7) to a djay Looper (track, sample), laid out like djay's Looper grid:
+/// the four pad columns are tracks (left side 1–4, right side 5–8), the two pad rows are
+/// samples 1–2 on page 1, 3–4 on page 2 and 5–6 on page 3.
+fn looper_slot(side: usize, pad: u8, page: u8) -> (u8, u8) {
+    let track = 1 + 4 * side as u8 + pad % 4;
+    let sample = 1 + pad / 4 + 2 * page;
+    (track, sample)
+}
+
+/// Freeze LED pattern for Looper page `count`: `count` short flashes, then a pause.
+fn looper_freeze_flash(count: u8, elapsed_ms: u128) -> bool {
+    const FLASH_MS: u128 = 150;
+    const CYCLE_MS: u128 = 1500;
+    let t = elapsed_ms % CYCLE_MS;
+    t < u128::from(count) * 2 * FLASH_MS && (t / FLASH_MS) % 2 == 0
+}
+
+/// djay's Looper track colours: Kicks, Claps/Snares, Hats, Bass, Fx, Arp, Pad/Rhodes, Vocals.
+/// Saturated values, because the S8 pads wash mixed colours toward pink/yellow/turquoise.
+const LOOPER_TRACK_COLORS: [(u8, u8, u8); 8] = [
+    (0, 0, 255),   // Kicks: blue
+    (32, 0, 255),  // Claps/Snares: violet
+    (80, 0, 140),  // Hats: dark purple
+    (255, 0, 192), // Bass: hot pink
+    (255, 0, 0),   // Fx: red
+    (255, 64, 0),  // Arp: orange
+    (255, 224, 0), // Pad/Rhodes: yellow
+    (0, 255, 0),   // Vocals: green
+];
+
 fn update_pad_mode_leds(
     encdr: &Encdr,
     device: encdr::core::event::DeviceId,
     deck_index: usize,
     mode: u8,
+    looper_page: u8,
+    looper_playing: &[u8; 8],
 ) {
     let group = if deck_index == 0 {
         "left_deck"
@@ -1703,7 +2140,8 @@ fn update_pad_mode_leds(
         .into_iter()
         .enumerate()
     {
-        let value = if index == usize::from(mode) {
+        let selected = if mode == LOOPER_PAD_MODE { 2 } else { usize::from(mode) };
+        let value = if index == selected {
             LedValue::Bright
         } else {
             LedValue::Dim
@@ -1725,6 +2163,18 @@ fn update_pad_mode_leds(
             }, // Remix
             _ => LedValue::Off,
         };
+        if mode == LOOPER_PAD_MODE {
+            // Each pad shows its track's djay colour: bright while its loop plays, dim otherwise.
+            for pad in 0..8u8 {
+                let (track, sample) = looper_slot(deck_index, pad, looper_page);
+                let (r, g, b) = LOOPER_TRACK_COLORS[usize::from(track - 1)];
+                let playing = looper_playing[usize::from(track - 1)] & (1 << (sample - 1)) != 0;
+                let scale = |v: u8| if playing { v } else { v / 5 };
+                let color = LedValue::Rgb { r: scale(r), g: scale(g), b: scale(b) };
+                encdr.set_led_in_group(device, group, &format!("pad_{}", pad + 1), color);
+            }
+            return;
+        }
         for pad in 1..=8 {
             encdr.set_led_in_group(device, group, &format!("pad_{pad}"), color);
         }

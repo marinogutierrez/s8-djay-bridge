@@ -1,8 +1,10 @@
+use crate::beatgrid::Grid;
+use crate::looper_pack::{LooperPack, PackEntry};
 use crate::performer;
 use crate::telemetry::{DeckUpdate, LibrarySnapshot, LibrarySort, LibraryUpdate};
 use crate::track_comments::TrackComments;
 use encdr_skia::{
-    Canvas, Color, Data, Font, FontMgr, FontStyle, Image, Paint, PaintStyle, PathBuilder, Rect,
+    Canvas, Color, Data, Font, FontMgr, FontStyle, Image, Paint, PaintStyle, PathBuilder, RRect, Rect,
     RuntimeEffect, SkiaDualScreenView, SkiaGpuContext, Typeface,
 };
 use std::{collections::HashMap, sync::{Arc, OnceLock}};
@@ -17,11 +19,20 @@ const DETAIL_TOP: f32 = SCREEN_H / 2.0;
 const DETAIL_BOTTOM: f32 = SCREEN_H;
 const DETAIL_HEIGHT: f32 = DETAIL_BOTTOM - DETAIL_TOP;
 const DETAIL_CENTER: f32 = (DETAIL_TOP + DETAIL_BOTTOM) / 2.0;
+/// Playhead position across the detail waveform (0.5 = centre). 0.3 = 20% left of centre.
+const PLAYHEAD_FRACTION: f64 = 0.3;
+const PLAYHEAD_X: f32 = SCREEN_W * PLAYHEAD_FRACTION as f32;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum DeckAdjustment {
     Bpm,
     Key,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum LibraryWait {
+    /// Ask djay to send the current list again.
+    AskAgain,
 }
 
 pub struct ScreenState {
@@ -42,11 +53,37 @@ pub struct ScreenState {
     row_covers: HashMap<u32, Image>,
     playlist_highlight: Option<u32>,
     folder_step_in_flight: Option<u32>,
+    /// When the in-flight folder step was sent; djay sometimes drops the first step
+    /// right after opening a folder, so an unconfirmed step is retried.
+    folder_step_sent_at: Option<Instant>,
+    /// Row djay reported when the in-flight step was sent, and whether it was already retried.
+    folder_step_from: Option<u32>,
+    folder_step_retried: bool,
     leaving_library_count: Option<Option<u64>>,
     library_count_before_title: bool,
     opening_playlist: bool,
     library_settle_until: Option<Instant>,
+    /// When the bridge started waiting for djay to show a newly opened list.
+    library_wait_started: Option<Instant>,
+    library_wait_nudged_at: Option<Instant>,
+    /// Last Browse knob turn, to resync the S8 list with djay once the knob rests.
+    last_browse_turn: Option<Instant>,
     pub track_comments: TrackComments,
+    /// Looper page (0-based) per side while that side's pads are in Looper mode.
+    pub looper_screens: [Option<u8>; 2],
+    /// djay Looper track volumes (0–1), once known from the faders or djay's feedback.
+    pub looper_volumes: [Option<f32>; 8],
+    /// Playing loops per Looper track, one bit per sample (bit 0 = loop 1).
+    pub looper_playing: [u8; 8],
+    /// djay's active Looper pack, once read from djay's files.
+    pub looper_pack: Option<Arc<LooperPack>>,
+    /// Physical Looper fader positions not yet caught up with the volume (soft takeover).
+    pub looper_ghosts: [Option<f32>; 8],
+    /// Looper packs on this Mac, and the highlighted one per side while the pack picker is open.
+    pub looper_pack_list: Vec<PackEntry>,
+    pub looper_pack_picker: [Option<usize>; 2],
+    /// Decks C/D beat grids from djay's analysis files.
+    pub performer_grids: [Option<Arc<Grid>>; 4],
 }
 
 pub struct ScreenPair {
@@ -73,11 +110,25 @@ impl Default for ScreenState {
             row_covers: HashMap::new(),
             playlist_highlight: None,
             folder_step_in_flight: None,
+            folder_step_sent_at: None,
+            folder_step_from: None,
+            folder_step_retried: false,
             leaving_library_count: None,
             library_count_before_title: false,
             opening_playlist: false,
             library_settle_until: None,
+            library_wait_started: None,
+            library_wait_nudged_at: None,
+            last_browse_turn: None,
             track_comments: TrackComments::default(),
+            looper_screens: [None; 2],
+            looper_volumes: [None; 8],
+            looper_playing: [0; 8],
+            looper_pack: None,
+            looper_ghosts: [None; 8],
+            looper_pack_list: Vec::new(),
+            looper_pack_picker: [None; 2],
+            performer_grids: std::array::from_fn(|_| None),
         }
     }
 }
@@ -118,10 +169,15 @@ impl ScreenState {
     pub fn update_library(&mut self, mut update: LibraryUpdate) {
         let title_changed = update.title.as_ref().is_some_and(|title| *title != self.library.title);
         if let Some(old_count) = self.leaving_library_count {
-            if !title_changed && !update.row_count.is_some_and(|count| Some(count) != old_count) {
+            // Once the bridge has asked djay to send the list again, accept what it sends
+            // even with the same title and count (e.g. a folder with as many items as the
+            // list before it), instead of waiting for a change that never comes.
+            let asked_again = self.library_wait_nudged_at.is_some() && update.row_count.is_some();
+            if !asked_again && !title_changed && !update.row_count.is_some_and(|count| Some(count) != old_count) {
                 return;
             }
             self.leaving_library_count = None;
+            self.library_wait_started = None;
             self.library_count_before_title = !title_changed && update.row_count.is_some();
             if !self.opening_playlist {
                 self.library_settle_until = Some(Instant::now() + Duration::from_millis(150));
@@ -192,6 +248,8 @@ impl ScreenState {
         self.folder_step_in_flight = None;
         if self.leaving_library_count.is_none() {
             self.leaving_library_count = Some(self.library.row_count);
+            self.library_wait_started = Some(Instant::now());
+            self.library_wait_nudged_at = None;
         }
         self.library_settle_until = None;
         self.library_count_before_title = false;
@@ -203,6 +261,7 @@ impl ScreenState {
     }
 
     pub fn advance_playlist_highlight(&mut self, steps: i32) -> u32 {
+        self.last_browse_turn = Some(Instant::now());
         if self.library_navigation_pending() {
             return 0;
         }
@@ -234,12 +293,60 @@ impl ScreenState {
         selected.abs_diff(next)
     }
 
+    /// Once the Browse knob has rested, makes the S8 list match the row djay reports.
+    /// djay can drop a step while it is busy, which left the two lists apart.
+    pub fn resync_browse(&mut self) -> bool {
+        const REST: Duration = Duration::from_millis(900);
+        if self.library_navigation_pending()
+            || !self.last_browse_turn.is_some_and(|turn| turn.elapsed() >= REST)
+        {
+            return false;
+        }
+        let Some(highlight) = self.playlist_highlight else { return false };
+        let Some(selected) = self.library.selected else { return false };
+        if highlight == selected {
+            self.playlist_highlight = None;
+            return false;
+        }
+        // Folder lists keep stepping toward the target; give them time to arrive.
+        if !self.has_track_list()
+            && (self.folder_step_in_flight.is_some()
+                || !self.last_browse_turn.is_some_and(|turn| turn.elapsed() >= REST * 3))
+        {
+            return false;
+        }
+        tracing::debug!(target: "s8_browse", highlight, selected, "S8 list out of sync with djay; following djay");
+        self.playlist_highlight = None;
+        self.folder_step_in_flight = None;
+        true
+    }
+
     pub fn browser_highlight(&self) -> Option<u32> {
         self.playlist_highlight.or(self.library.selected)
             .filter(|&row| !self.library.is_current_folder_header(row))
     }
 
     pub fn next_folder_scroll(&mut self) -> Option<i32> {
+        const STEP_RETRY: std::time::Duration = std::time::Duration::from_millis(500);
+        let mut retry = false;
+        if self.folder_step_in_flight.is_some()
+            && self.folder_step_sent_at.is_some_and(|sent| sent.elapsed() >= STEP_RETRY)
+        {
+            if self.library.selected == self.folder_step_from && !self.folder_step_retried {
+                // djay ignored the step completely (it can drop one while a folder is
+                // still loading): send it once more.
+                tracing::debug!(target: "s8_browse", expected = ?self.folder_step_in_flight, confirmed = ?self.library.selected, "Folder step ignored; retrying once");
+                self.folder_step_in_flight = None;
+                retry = true;
+            } else if self.folder_step_sent_at.is_some_and(|sent| sent.elapsed() >= STEP_RETRY * 4) {
+                // djay moved part of the way, or the retry was not confirmed either:
+                // stop waiting, without sending more, and follow djay from here.
+                tracing::debug!(target: "s8_browse", expected = ?self.folder_step_in_flight, confirmed = ?self.library.selected, "Folder step not confirmed; following djay");
+                self.folder_step_in_flight = None;
+                self.playlist_highlight = None;
+                return None;
+            }
+        }
         if self.library_navigation_pending() || self.folder_step_in_flight.is_some() {
             return None;
         }
@@ -277,6 +384,9 @@ impl ScreenState {
         }
         let steps = count * direction;
         self.folder_step_in_flight = current.checked_add_signed(steps);
+        self.folder_step_sent_at = Some(Instant::now());
+        self.folder_step_from = Some(current);
+        self.folder_step_retried = retry;
         Some(steps)
     }
 
@@ -291,6 +401,20 @@ impl ScreenState {
             return None;
         };
         (self.library.row(next).is_none()).then_some(next)
+    }
+
+    /// What to do while "Opening list…" has waited too long for djay.
+    pub fn library_wait_action(&mut self) -> Option<LibraryWait> {
+        let started = self.library_wait_started?;
+        // Ask djay to send the opened list again every 2 seconds while it is slow.
+        // The bridge keeps waiting (Back still works) instead of showing an empty list.
+        if self.library_wait_nudged_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(2))
+            && started.elapsed() >= Duration::from_millis(1200)
+        {
+            self.library_wait_nudged_at = Some(Instant::now());
+            return Some(LibraryWait::AskAgain);
+        }
+        None
     }
 
     fn library_navigation_pending(&self) -> bool {
@@ -345,6 +469,11 @@ impl ScreenState {
                     if self.load_warnings[i] {
                         draw_load_warning(canvas);
                     }
+                } else if let Some(page) = self.looper_screens[i] {
+                    draw_looper(canvas, i, page, &self.looper_volumes, &self.looper_ghosts, &self.looper_playing, self.looper_pack.as_deref());
+                    if let Some(selected) = self.looper_pack_picker[i] {
+                        draw_pack_picker(canvas, &self.looper_pack_list, selected, self.looper_pack.as_deref());
+                    }
                 } else {
                     let index = self.active_decks[i];
                     let deck = &self.decks[index];
@@ -360,6 +489,7 @@ impl ScreenState {
                         self.performer_palette.as_deref(),
                         DETAIL_WINDOWS[self.detail_zoom[i]],
                         comment,
+                        self.performer_grids[index].as_ref().filter(|grid| deck.title.as_deref() == Some(grid.title.as_str())).map(|grid| grid.as_ref()),
                     );
                     if let Some(mode) = self.deck_adjustment[i] {
                         let (label, offset) = match mode {
@@ -387,17 +517,43 @@ impl ScreenState {
                             label.as_deref().unwrap_or("—"),
                             offset.as_deref(),
                         );
-                    } else if self.loop_overlays[i]
-                        && let Some(label) =
-                            deck.loop_label.as_deref().filter(|label| !label.is_empty())
-                    {
-                        draw_value_overlay(canvas, label, None);
+                    } else if self.loop_overlays[i] {
+                        // djay's loop label comes with SYSTEM ONE telemetry (decks A/B with a
+                        // track). Decks C/D get it from the PERFORMER loop; otherwise show a dash
+                        // so touching the knob always answers.
+                        let performer = &self.performer_decks[self.active_decks[i]];
+                        let label = deck
+                            .loop_label
+                            .clone()
+                            .filter(|label| !label.is_empty())
+                            .or_else(|| performer_loop_label(performer))
+                            .unwrap_or_else(|| "Loop —".into());
+                        draw_value_overlay(canvas, &label, None);
                     }
                 }
                 canvas.restore();
             }
         })
     }
+}
+
+/// Loop length in beats from a PERFORMER loop and the deck tempo ("4", "1/2").
+fn performer_loop_label(deck: &performer::DeckDisplay) -> Option<String> {
+    let (start, end) = deck.loop_ms?;
+    let (bpm, _) = deck.tempo?;
+    let beats = f64::from(end - start) / 1000.0 * bpm / 60.0;
+    if !(beats.is_finite() && beats > 0.0) {
+        return None;
+    }
+    let exponent = beats.log2().round();
+    if (beats - 2f64.powf(exponent)).abs() > 0.1 * beats {
+        return Some(format!("{beats:.1}"));
+    }
+    Some(if exponent >= 0.0 {
+        format!("{}", 2f64.powf(exponent) as u32)
+    } else {
+        format!("1/{}", 2f64.powf(-exponent) as u32)
+    })
 }
 
 fn paint(color: Color) -> Paint {
@@ -487,6 +643,169 @@ fn font(size: f32) -> Font {
     font
 }
 
+/// djay Looper column colours, left to right. They belong to the column, not the loop pack.
+const LOOPER_TRACK_COLORS: [(u8, u8, u8); 8] = [
+    (30, 130, 230),
+    (90, 80, 230),
+    (150, 60, 210),
+    (220, 80, 170),
+    (230, 70, 90),
+    (240, 140, 30),
+    (235, 200, 40),
+    (60, 200, 90),
+];
+const LOOPER_PAGES: u8 = 3;
+
+/// One side's Looper view: for each of the side's four tracks, a volume bar on the left and
+/// the track's six loops on the right (loop 1 at the top, the playing loop solid). A white band
+/// behind the columns marks the two rows the pads control on this page.
+fn draw_looper(
+    canvas: &Canvas,
+    side: usize,
+    page: u8,
+    volumes: &[Option<f32>; 8],
+    ghosts: &[Option<f32>; 8],
+    playing: &[u8; 8],
+    pack: Option<&LooperPack>,
+) {
+    fill(canvas, 0.0, 0.0, SCREEN_W, SCREEN_H, Color::from_rgb(12, 16, 20));
+    let first_loop = 1 + 2 * page;
+    text(canvas, "LOOPER", 16.0, 28.0, 20.0, Color::WHITE);
+    if let Some(pack) = pack {
+        text(canvas, &pack.name, 106.0, 28.0, 16.0, Color::from_rgb(170, 178, 186));
+    }
+    let info = format!("Page {}/{LOOPER_PAGES} · {first_loop}–{}", page + 1, first_loop + 1);
+    let info_font = font(15.0);
+    let (info_width, _) = info_font.measure_str(&info, None);
+    canvas.draw_str(&info, (SCREEN_W - 16.0 - info_width, 28.0), &info_font, &paint(Color::from_rgb(170, 178, 186)));
+
+    const TOP: f32 = 62.0;
+    const BOTTOM: f32 = 240.0;
+    const MARGIN: f32 = 12.0;
+    const GAP: f32 = 10.0;
+    const BAR: f32 = 12.0;
+    const BAR_GAP: f32 = 4.0;
+    const CELL_GAP: f32 = 3.0;
+    let group = (SCREEN_W - 2.0 * MARGIN - 3.0 * GAP) / 4.0;
+    let column = group - BAR - BAR_GAP;
+    let cell = (BOTTOM - TOP - 5.0 * CELL_GAP) / 6.0;
+    let cell_font = font(13.0);
+    let label_font = font(14.0);
+    // White band behind the two rows the pads control on this page.
+    let band_y = TOP + f32::from(2 * page) * (cell + CELL_GAP);
+    let band = Rect::from_xywh(4.0, band_y - 2.0, SCREEN_W - 8.0, 2.0 * cell + CELL_GAP + 4.0);
+    canvas.draw_round_rect(band, 4.0, 4.0, &paint(Color::from_argb(90, 255, 255, 255)));
+    for slot in 0..4 {
+        let track = 4 * side + slot;
+        let (r, g, b) = LOOPER_TRACK_COLORS[track];
+        let color = Color::from_rgb(r, g, b);
+        let bar_x = MARGIN + slot as f32 * (group + GAP);
+        let x = bar_x + BAR + BAR_GAP;
+        // Volume bar to the left of the loops, with its percentage above.
+        fill(canvas, bar_x, TOP, BAR, BOTTOM - TOP, Color::from_rgb(28, 34, 40));
+        if let Some(volume) = volumes[track] {
+            let height = (BOTTOM - TOP) * volume.clamp(0.0, 1.0);
+            fill(canvas, bar_x, BOTTOM - height, BAR, height, color);
+        }
+        // Ghost marker: where the physical fader is while it has not caught the volume.
+        if let Some(ghost) = ghosts[track] {
+            let y = BOTTOM - (BOTTOM - TOP) * ghost.clamp(0.0, 1.0);
+            fill(canvas, bar_x - 3.0, y - 2.0, BAR + 6.0, 4.0, Color::from_argb(200, 255, 255, 255));
+            let mut outline = paint(Color::from_argb(160, 255, 255, 255));
+            outline.set_style(PaintStyle::Stroke);
+            outline.set_stroke_width(1.0);
+            canvas.draw_rect(Rect::from_xywh(bar_x - 3.0, y - 2.0, BAR + 6.0, 4.0), &outline);
+        }
+        let label = volumes[track].map_or_else(|| "—".to_string(), |v| format!("{:.0}%", v * 100.0));
+        let (label_width, _) = label_font.measure_str(&label, None);
+        canvas.draw_str(&label, (bar_x + (group - label_width) / 2.0, 52.0), &label_font, &paint(Color::WHITE));
+        // Six loop cells with the pack's loop names (or the loop number until the pack loads).
+        for row in 0..6u8 {
+            let y = TOP + f32::from(row) * (cell + CELL_GAP);
+            let rect = Rect::from_xywh(x, y + 1.0, column, cell - 2.0);
+            let on = playing[track] & (1 << row) != 0;
+            if on {
+                canvas.draw_round_rect(rect, 3.0, 3.0, &paint(color));
+            }
+            let mut outline = paint(Color::from_argb(150, r, g, b));
+            outline.set_style(PaintStyle::Stroke);
+            outline.set_stroke_width(1.0);
+            canvas.draw_round_rect(rect, 3.0, 3.0, &outline);
+            let cell_label = pack
+                .and_then(|pack| pack.loop_name(track, usize::from(row)))
+                .map_or_else(|| format!("{}", row + 1), str::to_string);
+            let cell_label = fit_text(&cell_font, &cell_label, column - 6.0);
+            let (width, bounds) = cell_font.measure_str(&cell_label, None);
+            let text_color = if on { Color::from_rgb(12, 16, 20) } else { Color::from_rgb(208, 214, 220) };
+            canvas.draw_str(
+                &cell_label,
+                (x + (column - width) / 2.0, y + cell / 2.0 - bounds.center_y()),
+                &cell_font,
+                &paint(text_color),
+            );
+        }
+        // Track number under the column, in the track's colour.
+        let name = pack
+            .and_then(|pack| pack.track_name(track))
+            .unwrap_or_else(|| format!("Track {}", track + 1));
+        let name = fit_text(&label_font, &name, group);
+        let (name_width, _) = label_font.measure_str(&name, None);
+        canvas.draw_str(&name, (bar_x + (group - name_width) / 2.0, 262.0), &label_font, &paint(color));
+    }
+}
+
+/// Looper pack picker over the Looper view: the highlighted pack with its neighbours.
+fn draw_pack_picker(canvas: &Canvas, packs: &[PackEntry], selected: usize, current: Option<&LooperPack>) {
+    const X: f32 = 40.0;
+    const Y: f32 = 46.0;
+    const W: f32 = SCREEN_W - 80.0;
+    const H: f32 = 190.0;
+    let panel = Rect::from_xywh(X, Y, W, H);
+    canvas.draw_round_rect(panel, 10.0, 10.0, &paint(Color::from_argb(240, 18, 22, 27)));
+    let mut edge = paint(Color::from_rgb(90, 98, 106));
+    edge.set_style(PaintStyle::Stroke);
+    edge.set_stroke_width(1.5);
+    canvas.draw_round_rect(panel, 10.0, 10.0, &edge);
+    text(canvas, "LOOPER PACK", X + 16.0, Y + 26.0, 15.0, Color::from_rgb(170, 178, 186));
+    let count = format!("{}/{}", selected + 1, packs.len());
+    let count_font = font(15.0);
+    let (count_width, _) = count_font.measure_str(&count, None);
+    canvas.draw_str(&count, (X + W - 16.0 - count_width, Y + 26.0), &count_font, &paint(Color::from_rgb(170, 178, 186)));
+    let row_font = font(20.0);
+    for offset in -1i32..=1 {
+        let index = selected as i32 + offset;
+        if index < 0 || index as usize >= packs.len() {
+            continue;
+        }
+        let pack = &packs[index as usize];
+        let y = Y + 88.0 + offset as f32 * 40.0;
+        if offset == 0 {
+            canvas.draw_round_rect(Rect::from_xywh(X + 10.0, y - 26.0, W - 20.0, 36.0), 6.0, 6.0, &paint(Color::from_argb(90, 255, 255, 255)));
+        }
+        let loaded = current.is_some_and(|current| current.id == pack.id);
+        let label = fit_text(&row_font, &format!("{}{}", pack.name, if loaded { "  ✓" } else { "" }), W - 40.0);
+        let color = if offset == 0 { Color::WHITE } else { Color::from_rgb(130, 138, 146) };
+        canvas.draw_str(&label, (X + 20.0, y), &row_font, &paint(color));
+    }
+    text(canvas, "Turn Browse to choose · press Browse to load", X + 16.0, Y + H - 14.0, 13.0, Color::from_rgb(170, 178, 186));
+}
+
+/// Shortens `value` with an ellipsis until it fits in `width`.
+fn fit_text(font: &Font, value: &str, width: f32) -> String {
+    if font.measure_str(value, None).0 <= width {
+        return value.to_string();
+    }
+    let mut chars: Vec<char> = value.chars().collect();
+    while !chars.is_empty() {
+        chars.pop();
+        let candidate = format!("{}…", chars.iter().collect::<String>().trim_end());
+        if font.measure_str(&candidate, None).0 <= width {
+            return candidate;
+        }
+    }
+    String::new()
+}
+
 fn text(canvas: &Canvas, value: &str, x: f32, y: f32, size: f32, color: Color) {
     canvas.draw_str(value, (x, y), &font(size), &paint(color));
 }
@@ -526,6 +845,44 @@ fn draw_value_overlay(canvas: &Canvas, label: &str, offset: Option<&str>) {
             &paint(Color::from_rgb(190, 205, 214)),
         );
     }
+}
+
+/// On for 400 ms, off for 400 ms.
+fn blink_phase() -> bool {
+    static START: OnceLock<Instant> = OnceLock::new();
+    (START.get_or_init(Instant::now).elapsed().as_millis() / 400) % 2 == 0
+}
+
+/// A colour per key around the Camelot wheel (minor keys a little darker).
+fn key_color(camelot: &str) -> Option<Color> {
+    let (number, minor) = match camelot.strip_suffix('A') {
+        Some(number) => (number, true),
+        None => (camelot.strip_suffix('B')?, false),
+    };
+    let number: u8 = number.parse().ok().filter(|n| (1..=12).contains(n))?;
+    let hue = f32::from(number - 1) / 12.0 * 360.0;
+    let (s, v) = if minor { (0.65, 0.80) } else { (0.50, 0.95) };
+    Some(hsv(hue, s, v))
+}
+
+fn hsv(h: f32, s: f32, v: f32) -> Color {
+    let c = v * s;
+    let x = c * (1.0 - ((h / 60.0) % 2.0 - 1.0).abs());
+    let (r, g, b) = match (h / 60.0) as u32 {
+        0 => (c, x, 0.0),
+        1 => (x, c, 0.0),
+        2 => (0.0, c, x),
+        3 => (0.0, x, c),
+        4 => (x, 0.0, c),
+        _ => (c, 0.0, x),
+    };
+    let m = v - c;
+    let to = |v: f32| ((v + m) * 255.0).round() as u8;
+    Color::from_rgb(to(r), to(g), to(b))
+}
+
+fn is_light(color: Color) -> bool {
+    0.299 * f32::from(color.r()) + 0.587 * f32::from(color.g()) + 0.114 * f32::from(color.b()) > 150.0
 }
 
 fn open_key(camelot: &str) -> String {
@@ -569,6 +926,33 @@ fn cue_color(deck: &DeckUpdate, id: u32) -> Color {
         ((rgb >> 8) & 255) as u8,
         (rgb & 255) as u8,
     )
+}
+
+/// djay's cue name (its phrase names such as "Intro", "Drop") as a tag to the right of the cue,
+/// like djay's phrase labels.
+fn draw_cue_name(canvas: &Canvas, x: f32, name: &str, color: Color) {
+    if name.trim().is_empty() {
+        return;
+    }
+    // Default names ("Cue 3") show as just their number to keep the waveform clear.
+    let name = match name.strip_prefix("Cue ") {
+        Some(number) if !number.is_empty() && number.chars().all(|c| c.is_ascii_digit()) => number,
+        _ => name,
+    };
+    let label_font = font(12.0);
+    let label = fit_text(&label_font, name, 110.0);
+    let (width, _) = label_font.measure_str(&label, None);
+    let left = x + 6.0;
+    if left > SCREEN_W || left + width + 8.0 < 0.0 {
+        return;
+    }
+    let tag = Rect::from_xywh(left, DETAIL_TOP + 3.0, width + 8.0, 16.0);
+    canvas.draw_round_rect(tag, 3.0, 3.0, &paint(Color::from_argb(200, color.r() / 3, color.g() / 3, color.b() / 3)));
+    let mut edge = paint(color);
+    edge.set_style(PaintStyle::Stroke);
+    edge.set_stroke_width(1.0);
+    canvas.draw_round_rect(tag, 3.0, 3.0, &edge);
+    canvas.draw_str(&label, (left + 4.0, DETAIL_TOP + 15.0), &label_font, &paint(Color::WHITE));
 }
 
 fn triangle(canvas: &Canvas, x: f32, y: f32, color: Color, down: bool) {
@@ -622,6 +1006,7 @@ fn draw_deck(
     performer_palette: Option<&[[u8; 3]; 256]>,
     detail_seconds: f64,
     comment: Option<&str>,
+    grid: Option<&Grid>,
 ) {
     let accent = if index % 2 == 0 {
         Color::from_rgb(255, 157, 46)
@@ -643,7 +1028,7 @@ fn draw_deck(
     }
     let tx = if d.artwork.is_some() || browser_cover.is_some() { 60.0 } else { 2.0 };
     const STATS_LEFT: f32 = 348.0;
-    const STATS_RIGHT: f32 = SCREEN_W - 2.0;
+    const STATS_RIGHT: f32 = SCREEN_W - 12.0;
     let title = d.title.as_deref().unwrap_or("Waiting for track");
     let artist = d
         .artist
@@ -682,7 +1067,7 @@ fn draw_deck(
     }
 
     let track_duration = d.duration.filter(|duration| duration.is_finite() && *duration > 0.0);
-    let performer_playhead = if d.waveform_chunks.is_empty() && d.title.is_some() {
+    let performer_playhead = if d.waveform_chunks.is_empty() && (d.title.is_some() || performer.playhead_ms.is_some()) {
         performer.playhead_ms.map(|ms| f64::from(ms) / 1000.0)
     } else {
         None
@@ -703,23 +1088,51 @@ fn draw_deck(
     let percent = displayed_bpm_percent(d, performer)
         .map(|percent| format!("{percent:+.2}%"))
         .unwrap_or_else(|| "—".into());
+    // Last 30 seconds: remaining time in red, blinking, like djay.
+    let remaining = elapsed_seconds.zip(track_duration).map(|(e, d)| d - e);
+    let ending = remaining.is_some_and(|r| (0.0..=30.0).contains(&r));
+    let blink_on = blink_phase();
+    let time = match remaining {
+        Some(r) if ending => format!("-{}", format_time(r.max(0.0))),
+        _ => format!("{elapsed} / {duration}"),
+    };
+    let key = d.key.as_deref();
     let rows = [
-        format!("{elapsed} / {duration}"),
-        d.key.as_deref().map(open_key).unwrap_or_else(|| "—".into()),
+        time,
+        key.map(open_key).unwrap_or_else(|| "—".into()),
         bpm,
         percent,
     ];
-    const STATS_SIZE: f32 = 15.0;
+    // Four rows filling the header down to the overview waveform.
+    const STATS_SIZE: f32 = 18.0;
     let stats_font = font(STATS_SIZE);
     for (index, value) in rows.iter().enumerate() {
-        let y = 19.0 + index as f32 * 18.0;
+        let y = 22.0 + index as f32 * 20.5;
         let width = stats_font.measure_str(value, None).0;
-        canvas.draw_str(
-            value,
-            (STATS_RIGHT - width, y),
-            &stats_font,
-            &paint(Color::WHITE),
-        );
+        let x = STATS_RIGHT - width;
+        let mut color = Color::WHITE;
+        match index {
+            0 if ending => {
+                color = if blink_on { Color::from_rgb(255, 60, 60) } else { Color::from_rgb(110, 30, 30) };
+            }
+            // Key and BPM in rounded tags; the key tag takes the key's colour.
+            1 | 2 if value != "—" => {
+                let tag = if index == 1 {
+                    key.and_then(key_color).unwrap_or(Color::from_rgb(70, 80, 88))
+                } else {
+                    Color::from_rgb(52, 60, 68)
+                };
+                let rect = Rect::from_xywh(x - 7.0, y - 15.0, width + 14.0, 19.0);
+                let mut p = paint(tag);
+                p.set_anti_alias(true);
+                canvas.draw_rrect(RRect::new_rect_xy(rect, 9.5, 9.5), &p);
+                if index == 1 && is_light(tag) {
+                    color = Color::from_rgb(15, 20, 24);
+                }
+            }
+            _ => {}
+        }
+        canvas.draw_str(value, (x, y), &stats_font, &paint(color));
     }
 
     fill(
@@ -738,10 +1151,16 @@ fn draw_deck(
     if d.overview_waveform.is_none() && d.title.is_some() {
         draw_performer_overview(canvas, performer, performer_palette, d.duration, accent);
     }
+    if ending && !blink_on {
+        // Last 30 seconds: the whole overview blinks.
+        fill(canvas, 0.0, OVERVIEW_TOP, SCREEN_W, OVERVIEW_HEIGHT, Color::from_argb(110, 255, 40, 40));
+    }
     if let Some(position) = performer_playhead.zip(track_duration)
         .map(|(elapsed, duration)| elapsed / duration).or(d.position)
     {
         let px = position.clamp(0.0, 1.0) as f32 * SCREEN_W;
+        // The part already played is darker, like djay.
+        fill(canvas, 0.0, OVERVIEW_TOP, px, OVERVIEW_HEIGHT, Color::from_argb(150, 0, 0, 0));
         let mut p = paint(Color::from_rgb(255, 69, 69));
         p.set_stroke_width(2.0);
         canvas.draw_line((px, OVERVIEW_TOP), (px, OVERVIEW_TOP + OVERVIEW_HEIGHT), &p);
@@ -755,6 +1174,12 @@ fn draw_deck(
             let x = (seconds / duration).clamp(0.0, 1.0) as f32 * SCREEN_W;
             triangle(canvas, x.clamp(5.0, SCREEN_W - 5.0), OVERVIEW_TOP + 8.0, Color::WHITE, true);
         }
+        // Decks C/D: hot cues from the PERFORMER feed on the overview too.
+        for &(ms, argb) in performer.cues.iter().flatten() {
+            let x = (f64::from(ms) / 1000.0 / duration).clamp(0.0, 1.0) as f32 * SCREEN_W;
+            let color = Color::from_rgb((argb >> 16) as u8, (argb >> 8) as u8, argb as u8);
+            triangle(canvas, x.clamp(5.0, SCREEN_W - 5.0), OVERVIEW_TOP + 8.0, color, true);
+        }
     }
 
     fill(
@@ -765,7 +1190,8 @@ fn draw_deck(
         DETAIL_HEIGHT,
         Color::from_rgb(8, 11, 14),
     );
-    let elapsed = if d.waveform_chunks.is_empty() && d.title.is_some() {
+    let performer_detail = d.waveform_chunks.is_empty() && (d.title.is_some() || performer.playhead_ms.is_some());
+    let elapsed = if performer_detail {
         let elapsed = elapsed_seconds
             .or_else(|| performer.initial_detail_ms.map(|ms| f64::from(ms) / 1000.0))
             .unwrap_or(0.0);
@@ -775,7 +1201,7 @@ fn draw_deck(
         draw_detail(canvas, d, detail_seconds);
         elapsed_seconds.unwrap_or(0.0)
     };
-    let detail_x = |seconds: f64| SCREEN_W / 2.0 + ((seconds - elapsed) / detail_seconds) as f32 * SCREEN_W;
+    let detail_x = |seconds: f64| PLAYHEAD_X + ((seconds - elapsed) / detail_seconds) as f32 * SCREEN_W;
     if d.duration.is_some() {
         let has_engaged_region = d.loop_regions.values().any(|&(_, _, status)| status == 2);
         for &(start, end, status) in d.loop_regions.values() {
@@ -804,9 +1230,46 @@ fn draw_deck(
             }
         }
     }
+    // Decks C/D: the PERFORMER feed reports the engaged loop in milliseconds.
+    if performer_detail && let Some((start_ms, end_ms)) = performer.loop_ms {
+        let x = |ms: i32| detail_x(f64::from(ms) / 1000.0).clamp(0.0, SCREEN_W);
+        let (left, right) = (x(start_ms), x(end_ms));
+        if right > left {
+            fill(canvas, left, DETAIL_TOP, right - left, DETAIL_HEIGHT, Color::from_argb(72, 61, 225, 157));
+        }
+    }
+    // Decks C/D: beat lines from djay's analysis, styled like the A/B grid (bars in yellow).
+    // Prefer the grid djay sends live for the loaded track; fall back to its analysis file.
+    let grid = performer.grid.as_deref().or(grid);
+    if performer_detail && let Some(grid) = grid {
+        let from = (elapsed - detail_seconds * PLAYHEAD_FRACTION) as f32;
+        let to = (elapsed + detail_seconds * (1.0 - PLAYHEAD_FRACTION)) as f32;
+        let first = grid.beats.partition_point(|&time| time < from);
+        for (index, &time) in grid.beats.iter().enumerate().skip(first) {
+            if time > to {
+                break;
+            }
+            let x = detail_x(f64::from(time));
+            let bar = grid.is_bar(index);
+            let mut p = paint(if bar { Color::from_rgb(255, 224, 77) } else { Color::from_argb(110, 69, 255, 255) });
+            p.set_stroke_width(if bar { 1.5 } else { 0.75 });
+            canvas.draw_line((x, DETAIL_TOP + 1.0), (x, DETAIL_BOTTOM - 1.0), &p);
+        }
+    }
     let mut playhead = paint(Color::from_rgb(255, 69, 69));
     playhead.set_stroke_width(2.0);
-    canvas.draw_line((240.0, DETAIL_TOP), (240.0, DETAIL_BOTTOM), &playhead);
+    canvas.draw_line((PLAYHEAD_X, DETAIL_TOP), (PLAYHEAD_X, DETAIL_BOTTOM), &playhead);
+    // Decks C/D: hot cues from the PERFORMER feed, drawn like the A/B cue markers.
+    if performer_detail {
+        for &(ms, argb) in performer.cues.iter().flatten() {
+            let x = detail_x(f64::from(ms) / 1000.0);
+            if (0.0..=SCREEN_W).contains(&x) {
+                let color = Color::from_rgb((argb >> 16) as u8, (argb >> 8) as u8, argb as u8);
+                triangle(canvas, x, DETAIL_TOP + 7.0, color, true);
+                triangle(canvas, x, DETAIL_BOTTOM - 7.0, color, false);
+            }
+        }
+    }
     if d.duration.is_some() {
         for (&id, &pos) in &d.cue_positions {
             let seconds = cue_seconds(d, pos).unwrap_or(pos);
@@ -814,6 +1277,9 @@ fn draw_deck(
             if (0.0..=SCREEN_W).contains(&cx) {
                 triangle(canvas, cx, DETAIL_TOP + 7.0, cue_color(d, id), true);
                 triangle(canvas, cx, DETAIL_BOTTOM - 7.0, cue_color(d, id), false);
+            }
+            if let Some(name) = d.cue_names.get(&id) {
+                draw_cue_name(canvas, cx, name, cue_color(d, id));
             }
         }
         if let Some(seconds) = d.temp_cue_position.and_then(|pos| cue_seconds(d, pos)) {
@@ -839,8 +1305,20 @@ fn draw_performer_overview(
     duration: Option<f64>,
     accent: Color,
 ) {
+    // The PERFORMER overview only fills the middle rows of its 16-row image; stretch the used
+    // rows to the overview's full height so it reads like decks A/B.
+    let used_rows = deck.overview.iter().map(|column| column.height).max().unwrap_or(0);
     if let Some(image) = &deck.overview_image {
-        draw_waveform_image(canvas, image, Rect::from_xywh(0.0, OVERVIEW_TOP, SCREEN_W, OVERVIEW_HEIGHT));
+        let used = f32::from(used_rows.clamp(4, 16));
+        let height = OVERVIEW_HEIGHT * 16.0 / used;
+        canvas.save();
+        canvas.clip_rect(Rect::from_xywh(0.0, OVERVIEW_TOP, SCREEN_W, OVERVIEW_HEIGHT), None, None);
+        draw_waveform_image(
+            canvas,
+            image,
+            Rect::from_xywh(0.0, OVERVIEW_TOP + (OVERVIEW_HEIGHT - height) / 2.0, SCREEN_W, height),
+        );
+        canvas.restore();
         return;
     }
     let mut partial = [performer::Column::default(); 240];
@@ -852,7 +1330,7 @@ fn draw_performer_overview(
         for (&start_ms, tile) in &deck.detail {
             for (i, &column) in tile.columns.iter().enumerate() {
                 let ms = f64::from(start_ms)
-                    + i as f64 * performer::DETAIL_TILE_MS / performer::DETAIL_WIDTH as f64;
+                    + i as f64 * deck.tile_ms() / performer::DETAIL_WIDTH as f64;
                 let x = (ms / (duration * 1000.0) * partial.len() as f64) as usize;
                 if let Some(bin) = partial.get_mut(x) && column.height > bin.height {
                     *bin = column;
@@ -863,6 +1341,9 @@ fn draw_performer_overview(
     } else {
         return;
     };
+    // Normalise to the tallest column so the overview uses its full height.
+    let tallest = columns.iter().map(|column| f32::from(column.height)).fold(0.0, f32::max);
+    let max_height = if tallest > 0.0 { tallest.min(max_height) } else { max_height };
     let width = SCREEN_W / columns.len() as f32;
     for (x, column) in columns.iter().enumerate().filter(|(_, column)| column.height != 0) {
         let h = f32::from(column.height) * OVERVIEW_HEIGHT / max_height;
@@ -880,8 +1361,8 @@ fn draw_performer_detail(
     duration: Option<f64>,
     accent: Color,
 ) {
-    let first_ms = (elapsed - seconds / 2.0) * 1000.0;
-    let width = (performer::DETAIL_TILE_MS / performer::DETAIL_WIDTH as f64 / (seconds * 1000.0) * f64::from(SCREEN_W)) as f32;
+    let first_ms = (elapsed - seconds * PLAYHEAD_FRACTION) * 1000.0;
+    let width = (deck.tile_ms() / performer::DETAIL_WIDTH as f64 / (seconds * 1000.0) * f64::from(SCREEN_W)) as f32;
     let last_ms = first_ms + seconds * 1000.0;
     canvas.save();
     canvas.clip_rect(Rect::from_xywh(0.0, DETAIL_TOP, SCREEN_W, DETAIL_HEIGHT), None, None);
@@ -894,7 +1375,7 @@ fn draw_performer_detail(
             let ms = first_ms + (f64::from(x) + 0.5) * (last_ms - first_ms) / f64::from(SCREEN_W);
             if !(0.0..track_ms).contains(&ms)
                 || deck.detail.range(..=ms as u32).next_back().is_some_and(|(&start, _)| {
-                    ms < f64::from(start) + performer::DETAIL_TILE_MS
+                    ms < f64::from(start) + deck.tile_ms()
                 })
             {
                 continue;
@@ -908,7 +1389,7 @@ fn draw_performer_detail(
         }
     }
     for (&start_ms, tile) in deck.detail.range(
-        (first_ms - performer::DETAIL_TILE_MS).max(0.0) as u32..=last_ms as u32,
+        (first_ms - deck.tile_ms()).max(0.0) as u32..=last_ms as u32,
     ) {
         if let Some(image) = &tile.image {
             let x = ((f64::from(start_ms) - first_ms) / (seconds * 1000.0) * f64::from(SCREEN_W)) as f32;
@@ -920,7 +1401,7 @@ fn draw_performer_detail(
                 continue;
             }
             let ms = f64::from(start_ms)
-                + index as f64 * performer::DETAIL_TILE_MS / performer::DETAIL_WIDTH as f64;
+                + index as f64 * deck.tile_ms() / performer::DETAIL_WIDTH as f64;
             let x = ((ms - first_ms) / (seconds * 1000.0) * f64::from(SCREEN_W)) as f32;
             if (0.0..SCREEN_W).contains(&x) {
                 let h = f32::from(column.height) / 72.0 * (DETAIL_HEIGHT - 8.0);
@@ -945,7 +1426,7 @@ fn draw_detail(canvas: &Canvas, d: &DeckUpdate, seconds: f64) {
         0.0
     };
     let span = seconds * RATE;
-    let start = center - span / 2.0;
+    let start = center - span * PLAYHEAD_FRACTION;
     if !start.is_finite() || start + span >= u32::MAX as f64 {
         return;
     }
@@ -1048,6 +1529,18 @@ fn draw_browser_sort(canvas: &Canvas, sort: LibrarySort) {
     text(canvas, direction, 92.0, 162.0, 15.0, Color::from_rgb(155, 168, 177));
 }
 
+const FOLDER_BLUE: Color = Color::from_rgb(64, 156, 255);
+
+/// A small folder icon: a tab on the top left and a rounded body.
+fn draw_folder(canvas: &Canvas, x: f32, y: f32, w: f32, h: f32, color: Color) {
+    let mut p = paint(color);
+    p.set_anti_alias(true);
+    let tab = Rect::from_xywh(x, y, w * 0.45, h * 0.3);
+    canvas.draw_rrect(RRect::new_rect_xy(tab, 1.5, 1.5), &p);
+    let body = Rect::from_xywh(x, y + h * 0.18, w, h * 0.82);
+    canvas.draw_rrect(RRect::new_rect_xy(body, 2.0, 2.0), &p);
+}
+
 fn draw_browser(
     canvas: &Canvas,
     deck: usize,
@@ -1066,10 +1559,12 @@ fn draw_browser(
         Color::from_rgb(12, 16, 20),
     );
     fill(canvas, 0.0, 0.0, SCREEN_W, 3.0, accent);
+    // Blue folder before the current list's name, so you can see where you are.
+    draw_folder(canvas, 3.0, 7.0, 18.0, 14.0, FOLDER_BLUE);
     text(
         canvas,
-        &fit_width(&library.title.to_uppercase(), 378.0, 15.0),
-        2.0,
+        &fit_width(&library.title.to_uppercase(), 354.0, 15.0),
+        26.0,
         19.0,
         15.0,
         Color::WHITE,
@@ -1119,7 +1614,9 @@ fn draw_browser(
             }
             30.0
         } else {
-            2.0
+            // Folders and playlists get the blue folder too.
+            draw_folder(canvas, 4.0, y + 8.0, 17.0, 13.0, FOLDER_BLUE);
+            26.0
         };
         text(
             canvas,

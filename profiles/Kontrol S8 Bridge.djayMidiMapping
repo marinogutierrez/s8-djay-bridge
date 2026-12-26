@@ -17,10 +17,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -50,10 +50,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -181,10 +181,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -214,10 +214,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -769,10 +769,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -788,10 +788,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -807,10 +807,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -826,10 +826,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -873,6 +873,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.padModeHotCue</string>
 			<key>midiChannel</key>
@@ -881,10 +883,10 @@
 			<integer>78</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.padModeAutoLoop</string>
 			<key>midiChannel</key>
@@ -893,10 +895,10 @@
 			<integer>79</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.padModeSlicer</string>
 			<key>midiChannel</key>
@@ -905,10 +907,10 @@
 			<integer>80</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.padModeSampler</string>
 			<key>midiChannel</key>
@@ -917,10 +919,10 @@
 			<integer>81</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.fx1SelectNext</string>
 			<key>midiChannel</key>
@@ -929,10 +931,10 @@
 			<integer>82</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.fx1Enabled</string>
 			<key>midiChannel</key>
@@ -941,17 +943,17 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.fx2Enabled</string>
 			<key>midiChannel</key>
@@ -960,17 +962,17 @@
 			<integer>84</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.fx3Enabled</string>
 			<key>midiChannel</key>
@@ -979,17 +981,17 @@
 			<integer>85</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.skipForward</string>
 			<key>midiChannel</key>
@@ -998,8 +1000,6 @@
 			<integer>86</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1042,6 +1042,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.padModeHotCue</string>
 			<key>midiChannel</key>
@@ -1050,10 +1052,10 @@
 			<integer>78</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.padModeAutoLoop</string>
 			<key>midiChannel</key>
@@ -1062,10 +1064,10 @@
 			<integer>79</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.padModeSlicer</string>
 			<key>midiChannel</key>
@@ -1074,10 +1076,10 @@
 			<integer>80</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.padModeSampler</string>
 			<key>midiChannel</key>
@@ -1086,10 +1088,10 @@
 			<integer>81</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.fx1SelectNext</string>
 			<key>midiChannel</key>
@@ -1098,10 +1100,10 @@
 			<integer>82</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.fx1Enabled</string>
 			<key>midiChannel</key>
@@ -1110,17 +1112,17 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.fx2Enabled</string>
 			<key>midiChannel</key>
@@ -1129,17 +1131,17 @@
 			<integer>84</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.fx3Enabled</string>
 			<key>midiChannel</key>
@@ -1148,17 +1150,17 @@
 			<integer>85</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.skipForward</string>
 			<key>midiChannel</key>
@@ -1167,10 +1169,10 @@
 			<integer>86</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>musicLibrary.libraryBack</string>
 			<key>midiChannel</key>
@@ -1179,14 +1181,12 @@
 			<integer>3</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.autoLoop025BeatInterval</string>
-			<key>controlType</key>
-			<string>button</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1195,10 +1195,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.slicer8Slice1</string>
-			<key>controlType</key>
-			<string>button</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1207,10 +1207,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player1.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player1.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1219,10 +1219,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop05BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop05BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1231,10 +1231,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice2</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice2</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1243,10 +1243,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player2.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player2.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1255,10 +1255,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop1BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop1BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1267,10 +1267,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice3</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice3</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1279,10 +1279,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player3.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player3.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1291,10 +1291,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop2BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop2BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1303,10 +1303,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice4</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice4</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1315,10 +1315,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player4.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player4.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1327,10 +1327,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop4BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop4BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1339,10 +1339,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice5</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice5</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1351,10 +1351,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player5.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player5.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1363,10 +1363,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop8BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop8BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1375,10 +1375,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice6</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice6</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1387,10 +1387,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player6.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player6.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1399,10 +1399,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop16BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop16BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1411,10 +1411,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice7</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice7</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1423,10 +1423,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player7.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player7.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1435,10 +1435,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.autoLoop32BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.autoLoop32BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1447,10 +1447,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable1.slicer8Slice8</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable1.slicer8Slice8</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1459,10 +1459,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable1.player8.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable1.player8.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
 			<key>midiData</key>
@@ -1471,10 +1471,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop025BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop025BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1483,10 +1483,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice1</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice1</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1495,10 +1495,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player1.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player1.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1507,10 +1507,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop05BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop05BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1519,10 +1519,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice2</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice2</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1531,10 +1531,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player2.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player2.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1543,10 +1543,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop1BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop1BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1555,10 +1555,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice3</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice3</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1567,10 +1567,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player3.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player3.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1579,10 +1579,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop2BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop2BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1591,10 +1591,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice4</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice4</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1603,10 +1603,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player4.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player4.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1615,10 +1615,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop4BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop4BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1627,10 +1627,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice5</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice5</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1639,10 +1639,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player5.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player5.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1651,10 +1651,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop8BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop8BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1663,10 +1663,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice6</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice6</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1675,10 +1675,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player6.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player6.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1687,10 +1687,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop16BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop16BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1699,10 +1699,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice7</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice7</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1711,10 +1711,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player7.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player7.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1723,10 +1723,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.autoLoop32BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.autoLoop32BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1735,10 +1735,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable2.slicer8Slice8</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable2.slicer8Slice8</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1747,10 +1747,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>sampler.turntable2.player8.playingConsideringHoldSetting</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>sampler.turntable2.player8.playingConsideringHoldSetting</string>
 			<key>midiChannel</key>
 			<integer>1</integer>
 			<key>midiData</key>
@@ -1759,6 +1759,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -1767,17 +1769,17 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -1786,14 +1788,12 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -1909,6 +1909,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable1.skipBackward</string>
 			<key>midiChannel</key>
@@ -1917,10 +1919,10 @@
 			<integer>87</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable2.skipBackward</string>
 			<key>midiChannel</key>
@@ -1929,8 +1931,6 @@
 			<integer>87</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -2005,6 +2005,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2017,15 +2019,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2038,15 +2040,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2059,15 +2061,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2080,15 +2082,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2101,15 +2103,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2122,15 +2124,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2143,15 +2145,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -2164,15 +2166,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>rotary-64</string>
 			<key>keyPath</key>
 			<string>turntable1.pitchBendMove</string>
 			<key>midiChannel</key>
@@ -2181,10 +2183,10 @@
 			<integer>68</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>rotary-64</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>rotary-64</string>
 			<key>keyPath</key>
 			<string>turntable2.pitchBendMove</string>
 			<key>midiChannel</key>
@@ -2193,8 +2195,6 @@
 			<integer>68</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>rotary-64</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -2401,10 +2401,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -2434,10 +2434,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -2565,10 +2565,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -2598,10 +2598,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -2861,6 +2861,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.padModeHotCue</string>
 			<key>midiChannel</key>
@@ -2869,10 +2871,10 @@
 			<integer>78</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.padModeAutoLoop</string>
 			<key>midiChannel</key>
@@ -2881,10 +2883,10 @@
 			<integer>79</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.padModeSlicer</string>
 			<key>midiChannel</key>
@@ -2893,10 +2895,10 @@
 			<integer>80</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.padModeSampler</string>
 			<key>midiChannel</key>
@@ -2905,10 +2907,10 @@
 			<integer>81</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.fx1SelectNext</string>
 			<key>midiChannel</key>
@@ -2917,10 +2919,10 @@
 			<integer>82</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.fx1Enabled</string>
 			<key>midiChannel</key>
@@ -2929,17 +2931,17 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.fx2Enabled</string>
 			<key>midiChannel</key>
@@ -2948,17 +2950,17 @@
 			<integer>84</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.fx3Enabled</string>
 			<key>midiChannel</key>
@@ -2967,17 +2969,17 @@
 			<integer>85</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.skipForward</string>
 			<key>midiChannel</key>
@@ -2986,8 +2988,6 @@
 			<integer>86</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -3030,6 +3030,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.padModeHotCue</string>
 			<key>midiChannel</key>
@@ -3038,10 +3040,10 @@
 			<integer>78</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.padModeAutoLoop</string>
 			<key>midiChannel</key>
@@ -3050,10 +3052,10 @@
 			<integer>79</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.padModeSlicer</string>
 			<key>midiChannel</key>
@@ -3062,10 +3064,10 @@
 			<integer>80</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.padModeSampler</string>
 			<key>midiChannel</key>
@@ -3074,10 +3076,10 @@
 			<integer>81</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.fx1SelectNext</string>
 			<key>midiChannel</key>
@@ -3086,10 +3088,10 @@
 			<integer>82</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.fx1Enabled</string>
 			<key>midiChannel</key>
@@ -3098,17 +3100,17 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.fx2Enabled</string>
 			<key>midiChannel</key>
@@ -3117,17 +3119,17 @@
 			<integer>84</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.fx3Enabled</string>
 			<key>midiChannel</key>
@@ -3136,17 +3138,17 @@
 			<integer>85</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.skipForward</string>
 			<key>midiChannel</key>
@@ -3155,14 +3157,12 @@
 			<integer>86</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.autoLoop025BeatInterval</string>
-			<key>controlType</key>
-			<string>button</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3171,10 +3171,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.slicer8Slice1</string>
-			<key>controlType</key>
-			<string>button</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3183,10 +3183,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop05BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop05BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3195,10 +3195,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice2</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice2</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3207,10 +3207,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop1BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop1BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3219,10 +3219,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice3</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice3</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3231,10 +3231,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop2BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop2BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3243,10 +3243,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice4</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice4</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3255,10 +3255,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop4BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop4BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3267,10 +3267,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice5</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice5</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3279,10 +3279,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop8BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop8BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3291,10 +3291,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice6</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice6</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3303,10 +3303,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop16BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop16BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3315,10 +3315,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice7</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice7</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3327,10 +3327,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.autoLoop32BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.autoLoop32BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3339,10 +3339,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable3.slicer8Slice8</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable3.slicer8Slice8</string>
 			<key>midiChannel</key>
 			<integer>2</integer>
 			<key>midiData</key>
@@ -3351,10 +3351,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop025BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop025BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3363,10 +3363,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice1</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice1</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3375,10 +3375,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop05BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop05BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3387,10 +3387,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice2</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice2</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3399,10 +3399,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop1BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop1BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3411,10 +3411,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice3</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice3</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3423,10 +3423,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop2BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop2BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3435,10 +3435,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice4</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice4</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3447,10 +3447,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop4BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop4BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3459,10 +3459,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice5</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice5</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3471,10 +3471,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop8BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop8BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3483,10 +3483,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice6</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice6</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3495,10 +3495,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop16BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop16BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3507,10 +3507,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice7</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice7</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3519,10 +3519,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.autoLoop32BeatInterval</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.autoLoop32BeatInterval</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3531,10 +3531,10 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
-			<key>keyPath</key>
-			<string>turntable4.slicer8Slice8</string>
 			<key>controlType</key>
 			<string>button</string>
+			<key>keyPath</key>
+			<string>turntable4.slicer8Slice8</string>
 			<key>midiChannel</key>
 			<integer>3</integer>
 			<key>midiData</key>
@@ -3543,6 +3543,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -3551,17 +3553,17 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -3570,14 +3572,12 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -3693,6 +3693,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable3.skipBackward</string>
 			<key>midiChannel</key>
@@ -3701,10 +3703,10 @@
 			<integer>87</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>button</string>
 			<key>keyPath</key>
 			<string>turntable4.skipBackward</string>
 			<key>midiChannel</key>
@@ -3713,8 +3715,6 @@
 			<integer>87</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>button</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -3741,6 +3741,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3753,15 +3755,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3774,15 +3776,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3795,15 +3797,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3816,15 +3818,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3837,15 +3839,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3858,15 +3860,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3879,15 +3881,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>buttonMode</key>
+			<string>toggle</string>
 			<key>controlType</key>
 			<string>button</string>
 			<key>keyPath</key>
@@ -3900,15 +3902,15 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
-			<key>buttonMode</key>
-			<string>toggle</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>rotary-64</string>
 			<key>keyPath</key>
 			<string>turntable3.pitchBendMove</string>
 			<key>midiChannel</key>
@@ -3917,10 +3919,10 @@
 			<integer>68</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>rotary-64</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>rotary-64</string>
 			<key>keyPath</key>
 			<string>turntable4.pitchBendMove</string>
 			<key>midiChannel</key>
@@ -3929,8 +3931,6 @@
 			<integer>68</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>rotary-64</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -4089,10 +4089,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -4108,10 +4108,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -4127,10 +4127,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -4146,10 +4146,10 @@
 			<integer>3</integer>
 			<key>output</key>
 			<dict>
-				<key>midiMinValue</key>
-				<real>0.0</real>
 				<key>midiMaxValue</key>
 				<real>127.0</real>
+				<key>midiMinValue</key>
+				<real>0.0</real>
 			</dict>
 		</dict>
 		<dict>
@@ -5128,6 +5128,662 @@
 			<key>midiMessageType</key>
 			<integer>3</integer>
 		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>0</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>1</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>2</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>3</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>4</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>5</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>6</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>7</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>8</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>9</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>10</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>11</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>12</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>13</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>14</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>15</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>16</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>17</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>18</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>19</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>20</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>21</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>22</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>23</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>24</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>25</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>26</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>27</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>28</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>29</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>30</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>31</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>32</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>33</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>34</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>35</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>36</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>37</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>38</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>39</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>40</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>41</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample1.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>42</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample2.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>43</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample3.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>44</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample4.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>45</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample5.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>46</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample6.trigger</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>47</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track1.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>48</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track2.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>49</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track3.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>50</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track4.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>51</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track5.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>52</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track6.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>53</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track7.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>54</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>looper.track8.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>55</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>editor</key>
 	<string>djay Pro-5.6.11</string>
@@ -5144,12 +5800,12 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>115</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5160,12 +5816,12 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>0</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5200,12 +5856,12 @@
 			<integer>1</integer>
 			<key>midiData</key>
 			<integer>116</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5216,12 +5872,12 @@
 			<integer>1</integer>
 			<key>midiData</key>
 			<integer>0</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5256,12 +5912,12 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>16</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5272,12 +5928,12 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>17</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5288,12 +5944,12 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>18</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5304,14 +5960,16 @@
 			<integer>0</integer>
 			<key>midiData</key>
 			<integer>19</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>control</string>
 			<key>keyPath</key>
 			<string>turntable1.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -5320,10 +5978,10 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>control</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>control</string>
 			<key>keyPath</key>
 			<string>turntable2.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -5332,8 +5990,6 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>control</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5344,12 +6000,12 @@
 			<integer>2</integer>
 			<key>midiData</key>
 			<integer>115</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5360,12 +6016,12 @@
 			<integer>2</integer>
 			<key>midiData</key>
 			<integer>0</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5400,12 +6056,12 @@
 			<integer>3</integer>
 			<key>midiData</key>
 			<integer>116</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5416,12 +6072,12 @@
 			<integer>3</integer>
 			<key>midiData</key>
 			<integer>0</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
 			<key>midiMessageType</key>
 			<integer>3</integer>
 			<key>midiMinValue</key>
 			<real>0.0</real>
-			<key>midiMaxValue</key>
-			<real>127.0</real>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5448,6 +6104,8 @@
 			<integer>3</integer>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>control</string>
 			<key>keyPath</key>
 			<string>turntable3.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -5456,10 +6114,10 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>control</string>
 		</dict>
 		<dict>
+			<key>controlType</key>
+			<string>control</string>
 			<key>keyPath</key>
 			<string>turntable4.deckSlipToggle</string>
 			<key>midiChannel</key>
@@ -5468,8 +6126,6 @@
 			<integer>112</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
-			<key>controlType</key>
-			<string>control</string>
 		</dict>
 		<dict>
 			<key>controlType</key>
@@ -5518,6 +6174,902 @@
 			<integer>45</integer>
 			<key>midiMessageType</key>
 			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>48</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>49</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>50</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>51</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>52</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>53</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>54</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.volume</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>55</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>0</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>1</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>2</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>3</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>4</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track1.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>5</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>6</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>7</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>8</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>9</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>10</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track2.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>11</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>12</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>13</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>14</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>15</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>16</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track3.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>17</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>18</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>19</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>20</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>21</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>22</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track4.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>23</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>24</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>25</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>26</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>27</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>28</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track5.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>29</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>30</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>31</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>32</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>33</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>34</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track6.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>35</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>36</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>37</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>38</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>39</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>40</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track7.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>41</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample1.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>42</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample2.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>43</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample3.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>44</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample4.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>45</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample5.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>46</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>control</string>
+			<key>keyPath</key>
+			<string>looper.track8.sample6.statePlaying</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>47</integer>
+			<key>midiMaxValue</key>
+			<real>127.0</real>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+			<key>midiMinValue</key>
+			<real>0.0</real>
 		</dict>
 	</array>
 	<key>schemeVersion</key>
